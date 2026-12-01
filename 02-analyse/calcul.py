@@ -24,11 +24,17 @@ def generer():
     calcul_str = str(calcul).replace('.', ',')
     ht_str = f"{ht:,.0f}".replace(',', ' ')
 
-    obtenu =  Decimal(calcul.quantize(Decimal('3'), rounding=ROUND_HALF_UP))
+    obtenu = Decimal(calcul.quantize(Decimal('3'), rounding=ROUND_HALF_UP))
+    if attendu == obtenu:
+      verdict = "conforme"
+    else :
+      verdict = "écart"
 
-    lignes.append(f"| {ht_str} | {calcul_str} | {attendu} | {obtenu} | |")
+    lignes.append(f"| {ht_str} | {calcul_str} | {attendu} | {obtenu} | {verdict} |")
 
   return "\n".join(lignes)
 
 if __name__ == "__main__":
   print(generer())
+
+
